@@ -7,6 +7,12 @@ obj/
 packages/
 .vs/
 
+# Bootstrap styles are copied from the restored NuGet package during build.
+/Content/bootstrap.css
+/Content/bootstrap.min.css
+/Content/bootstrap.css.map
+/Content/bootstrap.min.css.map
+
 # Uploaded files - exclude all uploaded content
 Uploads/TeachingMaterials/*
 # But keep the directory structure

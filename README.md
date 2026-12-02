@@ -8,6 +8,11 @@
 
 Use Visual Studio 2019 (not Visual Studio Code) with the **ASP.NET and web development** workload and the **.NET Framework 4.8 targeting pack** installed. Open `ContosoUniversity\ContosoUniversity.sln`, restore NuGet packages, and rebuild the solution. Packages must be restored into `ContosoUniversity\packages`, matching the project's assembly hint paths.
 
+The build copies Bootstrap CSS and source maps from the restored Bootstrap NuGet
+package into the project's `Content` directory. These generated files are not
+committed. NuGet restore alone does not populate that directory; build before
+publishing, and do not select "skip building" for a fresh clone.
+
 If startup fails at `Database.EnsureCreated()` with a missing `Microsoft.Bcl.HashCode` assembly, check that `Microsoft.Bcl.HashCode.dll` is present in `ContosoUniversity\bin`. The package entry in `packages.config` alone does not copy the DLL: the project also needs an assembly reference with **Copy Local** enabled. This reference is included in the project.
 
 ## Publishing to IIS on Windows Server 2022
