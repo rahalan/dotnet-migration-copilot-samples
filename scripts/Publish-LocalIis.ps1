@@ -88,6 +88,11 @@ function Initialize-LocalDatabase {
     $command.CommandText = @"
 IF DB_ID($databaseLiteral) IS NULL
     CREATE DATABASE $databaseIdentifier;
+"@
+    try {
+        $connection.Open()
+        [void]$command.ExecuteNonQuery()
+        $command.CommandText = @"
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = $accountLiteral)
     CREATE LOGIN $accountIdentifier FROM WINDOWS;
 USE $databaseIdentifier;
@@ -96,8 +101,6 @@ IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = $accountLitera
 IF IS_ROLEMEMBER(N'db_owner', $accountLiteral) <> 1
     ALTER ROLE [db_owner] ADD MEMBER $accountIdentifier;
 "@
-    try {
-        $connection.Open()
         [void]$command.ExecuteNonQuery()
     }
     finally {

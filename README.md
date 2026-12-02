@@ -86,6 +86,10 @@ port, or database arguments consistent across invocations.
 
 `-InitializeDatabase` creates the database and application-pool Windows
 login/user if absent and grants `db_owner` for this demo's schema initialization.
+Database creation completes in a separate SQL batch before permission setup
+switches to that database. If an older script reported "Database ... does not
+exist" during initialization, use the updated script and rerun the same command;
+no database deletion or republish is needed.
 The app creates its tables and seeds sample data on first startup. The script
 does not migrate existing schemas or install SQL tooling. For production,
 provision the schema separately and reduce the app's database permissions.
