@@ -106,3 +106,20 @@ No Web Deploy or ASP.NET Core Hosting Bundle is required. No firewall rules,
 HTTPS certificates, or production authentication are configured. This is an
 unauthenticated demo: configure HTTPS, access restrictions, and an appropriate
 firewall rule before exposing it beyond the server.
+
+### SQL client native-library startup errors
+
+The project explicitly includes the SQL client's native SNI libraries in web
+publishes. Copying these files into the build's `bin` folder alone does not make
+the classic web publishing pipeline include them.
+
+If IIS reports `Unable to load DLL 'Microsoft.Data.SqlClient.SNI.x64.dll'`, verify
+that `C:\inetpub\ContosoUniversity\bin\Microsoft.Data.SqlClient.SNI.x64.dll` exists
+(or the corresponding x86 DLL for a 32-bit pool). With the updated project,
+restore packages, rebuild and publish in VS, then rerun the deployment script
+with `-PublishedPath` to copy the new output before using `-TestSite`. Existing
+databases do not need to be recreated.
+
+If the DLL is present but Windows still cannot load it, check its native
+dependencies, including the Microsoft Visual C++ Redistributable appropriate
+to the SQL client version and application-pool architecture.
